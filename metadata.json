@@ -1,0 +1,8 @@
+{
+  "name": "Remix Remix កម្មវិធីបង្កើត Prompt ភ្លេងខ្មែរ",
+  "description": "ស្ទូឌីយោបង្កើត Prompt តន្ត្រី ទំនុកច្រៀង ឧបករណ៍ភ្លេង និងរចនាសម្ព័ន្ធសម្រាប់ Suno AI ជាភាសាខ្មែរ និងច្រើនភាសា។",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

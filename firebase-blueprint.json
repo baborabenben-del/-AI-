@@ -1,0 +1,151 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated Google user profile metadata stored privately for the owner.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the account owner.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Display name from Google Sign-In.",
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Verified email address from Google Sign-In.",
+          "maxLength": 254
+        },
+        "photoURL": {
+          "type": "string",
+          "format": "uri",
+          "description": "Optional Google profile photo URL.",
+          "maxLength": 1000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the profile was first created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the profile was last updated."
+        }
+      },
+      "required": ["uid", "displayName", "email", "createdAt", "updatedAt"]
+    },
+    "StudioPreference": {
+      "title": "StudioPreference",
+      "description": "Saved studio composer preferences synced across devices for the authenticated user.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID owning these preferences.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "language": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "style": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "subStyle": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "mood": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "tempo": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "duration": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "singer": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "vocalSpeed": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "masteringId": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "sunoFormat": {
+          "type": "string",
+          "enum": ["v4", "v4.5", "v5"]
+        },
+        "generationMode": {
+          "type": "string",
+          "enum": ["flash", "studio", "ultra"]
+        },
+        "enableMicroTags": {
+          "type": "boolean"
+        },
+        "isAutoSmartEdit": {
+          "type": "boolean"
+        },
+        "khmerMeter": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "language",
+        "style",
+        "subStyle",
+        "mood",
+        "tempo",
+        "duration",
+        "singer",
+        "vocalSpeed",
+        "masteringId",
+        "sunoFormat",
+        "generationMode",
+        "enableMicroTags",
+        "isAutoSmartEdit",
+        "khmerMeter",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private Google user profile document accessible only by the owner."
+    },
+    "/users/{userId}/preferences/{prefId}": {
+      "schema": { "$ref": "#/entities/StudioPreference" },
+      "description": "User's synced Khmer Music Studio composer preferences."
+    }
+  }
+}
